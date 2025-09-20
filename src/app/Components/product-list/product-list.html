@@ -1,0 +1,11 @@
+<ul>
+  @for (product of filteredProducts; track product.Name) {
+    <li>
+      <img [src]="product.Img" alt="{{ product.Name }}" />
+      {{ product.Name }} - ${{ product.Price }}
+    </li>
+  } @empty {
+    <li>No products found.</li>
+  }
+</ul>
+    

@@ -1,0 +1,17 @@
+<div class="container text-center">
+  <h2>Current Date and Time</h2>
+  <div class="card">
+    <img class="card-img-top" src="holder.js/100x180/" alt="" />
+    <div class="card-body">
+      <h4 class="card-title">Clock</h4>
+      @if (isClockVisible) {
+          <p class="card-text">{{ currentDateTime | date : 'MM, dd, yyyy, h:mm:ss a z' }}</p>
+        }@else{
+            <p>hideClock </p>
+       }
+      <button (click)="toggleClockVisibility()">shows/hides</button>
+    </div>
+    
+
+  </div>
+</div>

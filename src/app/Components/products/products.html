@@ -1,0 +1,48 @@
+<div class="d-flex ms-3">
+    <h1>TechStore</h1>
+</div>
+<div class="container">
+    <div class="row g-3 ">    
+  <input
+    type="text"
+    class="form-control mb-3"
+    placeholder="Search by product name..."
+    (keyup.enter)="onSearch()"
+    [(ngModel)]="searchTerm"
+  />    
+  <select name="category" id="category" [(ngModel)]="selectedCategory">
+        <option value="">All Categories</option>
+        <option *ngFor="let cat of categories" [value]="cat.cID">
+            {{ cat.cName }}
+        </option>
+    </select>
+        @for (prd of filteredProducts ; let i = $index ; track prd.ID) {
+        <div class="col-3 ">
+            <div class="card text-start "appProductCard>
+            <img class="card-img-top" [src]="prd.Img" alt="Title" />
+            <div class="card-body">
+                <h4 class="card-title">{{ prd.Name }}</h4>
+                <p class="card-text">
+                <span>Price : {{ prd.Price | currency}}</span>
+                <span> - Quantity : {{ prd.Quantity }}</span>
+                </p>
+                <button type="button" class="btn btn-primary" (click)="addToCart(prd)"
+                routerLink="/cart"
+                [disabled]="prd.Quantity - 2 < 0"
+                >
+                Add to Cart
+                </button>
+
+                <button type="button" class="btn btn-primary ms-2" (click)="ShowDetails(prd.ID)" routerLink="/products/{{ prd.ID }}">
+                    Show Details
+                </button>
+            </div>
+            </div>
+         </div>
+        } @empty {
+        <div>
+            <p class="text-center fs-3 text-danger">No Products Available</p>
+        </div>
+        }
+    </div> 
+</div>

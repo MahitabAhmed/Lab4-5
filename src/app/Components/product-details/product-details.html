@@ -1,0 +1,13 @@
+<div class="container  ms-3">
+    @if (product) {
+        <h2>{{ product.Name }}</h2>
+        <img [src]="product.Img" alt="{{ product.Name }}" width="180">
+        <p><strong>Price:</strong> {{ product.Price | currency:'USD':'symbol' }}</p>
+        <p><strong>Quantity:</strong> {{ product.Quantity }}</p>
+        <button (click)="goBackToProducts()" routerLink="/products">Back to Products</button>
+    } @else {
+        <p>Product not found.</p>
+        <button (click)="goBackToProducts()" routerLink="/products">Back</button>
+    }
+    
+</div>

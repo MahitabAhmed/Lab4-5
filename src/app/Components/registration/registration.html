@@ -1,0 +1,189 @@
+<section class="vh-100" style="background-color: #eee;">
+  <div class="container h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col-lg-12 col-xl-11">
+        <div class="card text-black" style="border-radius: 25px;">
+          <div class="card-body p-md-5">
+            <div class="row justify-content-center">
+              <div class="col-md-10 col-lg-6 col-xl-5 order-2 order-lg-1">
+                <p class="text-center h1 fw-bold mb-5 mx-1 mx-md-4 mt-4">Sign up</p>
+
+                <form class="mx-1 mx-md-4 "
+                    [formGroup]="registerForm"
+                    (ngSubmit)="onSubmit()"
+                >
+
+                  <div class="d-flex flex-row align-items-center mb-4">
+                    <i class="fas fa-user fa-lg me-3 fa-fw"></i>
+                    <div data-mdb-input-init class="form-outline flex-fill mb-0">
+                      <label class="form-label" for="form3Example1c">Your Name</label>
+                      <input type="text" 
+                        formControlName="name"
+                        id="form3Example1c" 
+                        class="form-control" 
+                        required
+                        minlength="5"
+                        [class.is-invalid]=" registerForm.get('name')?.invalid &&registerForm.get('name')?.touched"
+                        [class.is-valid]=" registerForm.get('name')?.valid &&registerForm.get('name')?.touched"
+                        />
+                        @if ( registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+                        <div class="invalid-feedback">
+                            Name is required and must be valid
+                        </div>
+                        } @else{
+                        <div class="valid-feedback">Name is valid</div>
+                        }
+                    </div>
+                  </div>
+
+                  <div class="d-flex flex-row align-items-center mb-4">
+                    <i class="fas fa-envelope fa-lg me-3 fa-fw"></i>
+                    <div data-mdb-input-init class="form-outline flex-fill mb-0">
+                     <label class="form-label" for="form3Example3c">Your Email</label>
+                      <input type="email" 
+                      formControlName="email"
+                      id="form3Example3c" 
+                      class="form-control" 
+                       required
+                        [class.is-invalid]=" registerForm.get('email')?.invalid &&registerForm.get('email')?.touched"
+                        [class.is-valid]=" registerForm.get('email')?.valid &&registerForm.get('email')?.touched"
+                        pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                      />
+                       @if ( registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+                        <div class="invalid-feedback">
+                            Email is required and must be valid
+                        </div>
+                        } @else{
+                        <div class="valid-feedback">Email is valid</div>
+                        }
+                    </div>
+                  </div>
+                  <div class="d-flex flex-row align-items-center mb-4">
+                        <i class="fas fa-envelope fa-lg me-3 fa-fw"></i>
+                        <div data-mdb-input-init class="form-outline flex-fill mb-0">
+                            <label class="form-label" for="form3Example3c">Mobile number </label>
+                            <input type="tel" 
+                            formControlName="mobile"
+                            pattern="^01[0-2,5]\d{8}$"
+                            id="form3Example3c" 
+                            class="form-control"
+                            required
+                            [class.is-invalid]=" registerForm.get('mobile')?.invalid &&registerForm.get('mobile')?.touched"
+                            [class.is-valid]=" registerForm.get('mobile')?.valid &&registerForm.get('mobile')?.touched"
+
+                            />
+                            @if ( registerForm.get('mobile')?.invalid && registerForm.get('mobile')?.touched) {
+                            <div class="invalid-feedback">
+                                Mobile number is required and must be 11 number starts with 011, 010, 012, or 015
+                            </div>
+                            } @else{
+                            <div class="valid-feedback">Mobile number is valid</div>
+                            }
+                        </div>
+                  </div>
+                  <div class="d-flex flex-row align-items-center mb-4">
+                    <i class="fas fa-lock fa-lg me-3 fa-fw"></i>
+                    <div data-mdb-input-init class="form-outline flex-fill mb-0">
+                      <label class="form-label" for="form3Example4c">Password</label>
+                      <input type="password"
+                        formControlName="password" 
+                        id="form3Example4c" 
+                        class="form-control" 
+                        required
+                        minlength="6"
+                        [class.is-invalid]=" registerForm.get('password')?.invalid &&registerForm.get('password')?.touched"
+                        [class.is-valid]=" registerForm.get('password')?.valid &&registerForm.get('password')?.touched"
+
+                      />
+                        @if ( registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+                            <div class="invalid-feedback">
+                                Password is required and must be at least 6 characters
+                            </div>
+                        } @else{
+                            <div class="valid-feedback">Password is valid</div>
+                     }
+                    </div>
+                  </div>
+
+                  <div class="d-flex flex-row align-items-center mb-4">
+                    <i class="fas fa-key fa-lg me-3 fa-fw"></i>
+                    <div data-mdb-input-init class="form-outline flex-fill mb-0">
+                      <label class="form-label" for="form3Example4cd">Confirm your password</label>
+                      <input type="password" 
+                        formControlName="confirmPassword"
+                        id="form3Example4cd" 
+                        class="form-control" 
+                        required
+                        minlength="6"
+                        [class.is-invalid]="(registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched)"
+                        [class.is-valid]="
+                            !registerForm.errors?.['passwordMismatch'] &&
+                            registerForm.get('confirmPassword')?.valid &&
+                            registerForm.get('confirmPassword')?.touched"
+    />
+                        @if (registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched) {
+                        <div class="invalid-feedback">
+                            Confirm Password is required and must match the password
+                        </div>
+                        } @else if (registerForm.get('confirmPassword')?.valid &&
+                            registerForm.get('confirmPassword')?.touched) {
+                            <div class="valid-feedback">Passwords match</div>
+                        }
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-center mx-4 mb-3 mb-lg-4">
+                        <div class="d-flex justify-content-center mx-4 mb-3 mb-lg-4">
+                            <button  type="submit" 
+                            data-mdb-button-init data-mdb-ripple-init
+                            class="btn btn-primary btn-lg" 
+                            [disabled]="registerForm.invalid">Register</button>
+                        </div>
+
+                        <div class="d-flex justify-content-center mx-4 mb-3 mb-lg-4">
+                            <button  type="reset" 
+                            data-mdb-button-init data-mdb-ripple-init
+                            class="btn btn-primary btn-lg" 
+                            >Clear all</button>
+                        </div>
+                 </div>
+                </form>
+
+              </div>
+              <div class="col-md-10 col-lg-6 col-xl-7 d-flex align-items-center order-1 order-lg-2">
+
+                <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-registration/draw1.webp"
+                  class="img-fluid" alt="Sample image">
+
+              </div>
+            </div>
+           @if(valuesSubmitted) {
+            <div class="card mt-4 shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title mb-3">User Details</h4>
+
+                <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <strong>Name:</strong> {{ values.name }}
+                </li>
+                <li class="list-group-item">
+                    <strong>Email:</strong> {{ values.email }}
+                </li>
+                <li class="list-group-item">
+                    <strong>Mobile:</strong> {{ values.mobile }}
+                </li>
+                <li class="list-group-item">
+                    <strong>Password:</strong> {{ values.password }}
+                </li>
+                <li class="list-group-item">
+                    <strong>Confirm Password:</strong> {{ values.confirmPassword }}
+                </li>
+                </ul>
+            </div>
+            </div>
+            }
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
